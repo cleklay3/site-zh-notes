@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 资料索引与信息导航</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fafaf9;
+      color: #2a2a2a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      padding: 2rem 1.25rem;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* 导航条 — 极简，仅品牌与指引 */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0 1.25rem;
+      border-bottom: 1px solid #e6e4e1;
+      margin-bottom: 2.5rem;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: #3a3a3a;
+    }
+
+    .nav-meta {
+      font-size: 0.8rem;
+      color: #7a7a7a;
+    }
+
+    /* 主介绍区域 — 紧凑、信息密集 */
+    .hero {
+      margin-bottom: 2.8rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+      color: #1f1f1f;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #4a4a4a;
+      max-width: 640px;
+    }
+
+    .hero p + p {
+      margin-top: 0.75rem;
+    }
+
+    .hero a {
+      color: #1a5c8a;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    .hero a:hover {
+      color: #0e3d5f;
+    }
+
+    /* 场景模块 — 三栏卡片 */
+    .scenes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 3rem 0 2.5rem;
+    }
+
+    .scene-card {
+      flex: 1 1 200px;
+      background: #ffffff;
+      border: 1px solid #eae8e4;
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .scene-card:hover {
+      border-color: #cfccc7;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+
+    .scene-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #2e2e2e;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #efedea;
+    }
+
+    .scene-card p {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.55;
+    }
+
+    .scene-card p + p {
+      margin-top: 0.5rem;
+    }
+
+    /* 常见说明 — 紧凑 Q&A 风格 */
+    .faq-section {
+      margin: 2.8rem 0 1.5rem;
+      border-top: 1px solid #e6e4e1;
+      padding-top: 2rem;
+    }
+
+    .faq-section h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2a2a2a;
+      margin-bottom: 1.2rem;
+    }
+
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .faq-item .q {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #2f2f2f;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-item .a {
+      font-size: 0.85rem;
+      color: #5a5a5a;
+      padding-left: 0.75rem;
+      border-left: 2px solid #dad7d2;
+    }
+
+    .faq-item .a a {
+      color: #1a5c8a;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    .faq-item .a a:hover {
+      color: #0e3d5f;
+    }
+
+    /* 脚注信息 — 克制收束 */
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e6e4e1;
+      font-size: 0.78rem;
+      color: #8a8a8a;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-note span {
+      display: inline-block;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 540px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .scenes {
+        gap: 1rem;
+      }
+
+      .scene-card {
+        padding: 1.2rem 1rem;
+      }
+
+      .footer-note {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部导航 -->
+  <nav class="nav">
+    <div class="nav-brand">索引 · 爱游戏</div>
+    <div class="nav-meta">资料整理 · 轻导航</div>
+  </nav>
+
+  <!-- 核心介绍（信息索引视角） -->
+  <div class="hero">
+    <h1>围绕「爱游戏」的资料索引与场景参考</h1>
+    <p>
+      从信息整理角度，<a href="https://site-zh-aiyouxi.com.cn">爱游戏</a> 
+      是一个以游戏内容讨论、玩家经验分享为主的站点。该站聚合了多个时期的游戏资讯、评测摘要与社区讨论线索，
+      适合作为游戏信息回溯与横向对比的轻量起点。下面从三个常见使用场景拆解其内容构成。
+    </p>
+    <p>
+      以下模块并非官方分类，而是基于资料梳理习惯做的归纳，便于快速定位自己需要的方向。
+    </p>
+  </div>
+
+  <!-- 三个场景模块 -->
+  <div class="scenes">
+    <div class="scene-card">
+      <h3>游戏资讯 · 时间线</h3>
+      <p>按发布时间整理了近几年的新作预告、版本更新和厂商动态。</p>
+      <p>适合想要快速了解某一时段游戏发行节奏的读者，信息密度中等，条目间有简单摘要。</p>
+    </div>
+    <div class="scene-card">
+      <h3>玩家笔记 · 评价片段</h3>
+      <p>收录了不同玩家对同一款游戏的评价片段，角度包括玩法、剧情、优化等。</p>
+      <p>索引时可通过关键词筛选，便于在购买或开坑前做初步参考。</p>
+    </div>
+    <div class="scene-card">
+      <h3>专题整理 · 系列回顾</h3>
+      <p>针对经典系列（如角色扮演、策略、独立游戏）进行的条目式回顾。</p>
+      <p>结构以作品列表+短评为主，适合系列入坑或回顾时翻阅。</p>
+    </div>
+  </div>
+
+  <!-- 常见说明（FAQ 摘要风格） -->
+  <div class="faq-section">
+    <h2>常见说明 · 信息索引备注</h2>
+
+    <div class="faq-item">
+      <div class="q">Q：站内资料的更新频率大概如何？</div>
+      <div class="a">以过往收录情况看，新游戏上线后 1–4 周内通常会有条目更新，旧作补录则不定时。索引本身不保证实时性，建议交叉核对官方信息。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">Q：评价片段是否代表全体玩家？</div>
+      <div class="a">不，仅为收录的部分观点。读者应综合多平台评价做出判断。<a href="https://site-zh-aiyouxi.com.cn">爱游戏</a> 的定位是整理与呈现，不预设结论。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">Q：专题整理里包含哪些内容？</div>
+      <div class="a">主要是系列作品列表、发行年份、平台标注以及一段 100–200 字的概括性短评，面向初步了解或回顾需求。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">Q：这个索引页与主站的关系？</div>
+      <div class="a">本页是对主站内容的一种结构化视角，帮助使用者更快定位。<a href="https://site-zh-aiyouxi.com.cn">爱游戏</a> 本身拥有更丰富的原始内容，本页仅为索引参考。</div>
+    </div>
+  </div>
+
+  <!-- 脚注 -->
+  <div class="footer-note">
+    <span>资料梳理为主 · 非官方页面</span>
+    <span>内容方向：轻量导航 · 信息索引</span>
+  </div>
+
+</div>
+</body>
+</html>
