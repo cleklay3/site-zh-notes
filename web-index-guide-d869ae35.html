@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>九游娱乐 · 故事叙述介绍</title>
+  <style>
+    /* 重置与基础 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f4f9fc; /* 极浅蓝绿底 */
+      color: #1a2e3a;
+      line-height: 1.7;
+      padding: 20px 16px 60px;
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: 880px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(1px);
+      border-radius: 40px 40px 28px 28px;
+      padding: 32px 24px 48px;
+      box-shadow: 0 12px 30px rgba(0, 60, 60, 0.06);
+    }
+
+    /* 标题区域 — 柔和开场 */
+    .opening {
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .opening .small-badge {
+      display: inline-block;
+      background: #d0ece8; /* 蓝绿色点缀 */
+      color: #0b4b4b;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      padding: 4px 14px;
+      border-radius: 40px;
+      margin-bottom: 14px;
+      border: 1px solid #b3ddd6;
+    }
+
+    .opening h1 {
+      font-size: 2.1rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #083c42;
+      line-height: 1.25;
+    }
+
+    .opening h1 em {
+      font-style: normal;
+      color: #1a7a7a;
+      background: linear-gradient(135deg, #1c8989 0%, #2c9b9b 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .opening .tagline {
+      font-size: 1.1rem;
+      color: #2b5f5f;
+      margin-top: 8px;
+      border-left: 4px solid #46b3b3;
+      padding-left: 20px;
+      background: #e8f5f2;
+      border-radius: 0 12px 12px 0;
+      display: inline-block;
+      padding: 6px 24px 6px 22px;
+    }
+
+    /* 叙事段落 — 承接自然 */
+    .story-block {
+      margin: 2.2rem 0 1.8rem;
+    }
+
+    .story-block p {
+      margin-bottom: 1.3rem;
+      font-size: 1.05rem;
+      color: #1d363c;
+    }
+
+    .story-block p a {
+      color: #147373;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dashed #7ac0c0;
+      transition: border 0.2s, background 0.2s;
+    }
+
+    .story-block p a:hover {
+      border-bottom: 2px solid #0f5e5e;
+      background: rgba(70, 179, 179, 0.06);
+    }
+
+    .story-highlight {
+      background: #d9f0ec;
+      border-radius: 24px;
+      padding: 20px 24px;
+      margin: 1.8rem 0 2rem;
+      border-left: 6px solid #2ea8a8;
+      box-shadow: 0 4px 10px rgba(30, 120, 120, 0.04);
+    }
+
+    .story-highlight p {
+      margin-bottom: 0;
+      font-size: 1rem;
+    }
+
+    /* 特点区域 — 网格卡片 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 2.2rem 0 2.4rem;
+    }
+
+    .feature-card {
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 20px 16px 16px;
+      border-radius: 28px;
+      box-shadow: 0 6px 16px rgba(0, 80, 80, 0.04);
+      border: 1px solid rgba(60, 150, 150, 0.15);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(30, 110, 110, 0.08);
+      border-color: #6ec7c7;
+    }
+
+    .feature-card .icon {
+      font-size: 1.8rem;
+      line-height: 1;
+      margin-bottom: 6px;
+      color: #0f7a7a;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #0b4a4a;
+      margin: 6px 0 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #2c4f4f;
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    /* 温和转折 — 收藏／关注角度 */
+    .gentle-note {
+      background: linear-gradient(145deg, #e0f2ef, #ebf8f5);
+      border-radius: 32px;
+      padding: 24px 24px 20px;
+      margin: 2rem 0 1.4rem;
+    }
+
+    .gentle-note h2 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #094b4b;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .gentle-note h2 span {
+      background: #c1e4e0;
+      padding: 0 12px 2px;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #0b4d4d;
+    }
+
+    .gentle-note p {
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .gentle-note ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-top: 12px;
+    }
+
+    .gentle-note li {
+      background: #ffffffee;
+      padding: 6px 18px 6px 20px;
+      border-radius: 60px;
+      border: 1px solid #aad6d1;
+      font-size: 0.95rem;
+      color: #083c3c;
+    }
+
+    .gentle-note li::before {
+      content: "·";
+      font-weight: bold;
+      color: #238383;
+      margin-right: 6px;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      margin: 2.4rem 0 1.2rem;
+      border-top: 2px dotted #b0d6d2;
+      padding-top: 26px;
+    }
+
+    .faq-mini details {
+      background: #f1faf8;
+      border-radius: 30px;
+      padding: 10px 22px;
+      margin-bottom: 12px;
+      border: 1px solid #bbdbd6;
+      transition: background 0.15s;
+    }
+
+    .faq-mini details[open] {
+      background: #e5f4f0;
+    }
+
+    .faq-mini summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: #0d5353;
+      padding: 6px 0;
+      font-size: 1.04rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .faq-mini summary::before {
+      content: "↘";
+      margin-right: 14px;
+      color: #2c9e9e;
+      font-size: 1.2rem;
+      transition: transform 0.2s;
+    }
+
+    .faq-mini details[open] summary::before {
+      content: "↙";
+    }
+
+    .faq-mini .answer {
+      padding: 8px 4px 10px 28px;
+      color: #1f4545;
+      font-size: 0.96rem;
+      border-left: 3px solid #73c2c2;
+      margin: 4px 0 0;
+    }
+
+    /* 温和结尾 */
+    .closing {
+      margin-top: 2.8rem;
+      padding: 16px 0 8px;
+      border-top: 1px solid #c5e1dd;
+      text-align: left;
+      font-size: 0.95rem;
+      color: #2c6363;
+    }
+
+    .closing span {
+      background: #d0ece6;
+      padding: 2px 14px;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 620px) {
+      .wrapper {
+        padding: 24px 18px 40px;
+        border-radius: 28px;
+      }
+
+      .opening h1 {
+        font-size: 1.75rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .feature-card {
+        padding: 18px 18px 14px;
+      }
+
+      .gentle-note ul {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .gentle-note li {
+        display: inline-block;
+        width: fit-content;
+      }
+
+      .faq-mini details {
+        padding: 8px 16px;
+      }
+
+      .story-highlight {
+        padding: 16px 18px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .opening h1 {
+        font-size: 1.5rem;
+      }
+      .story-block p {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- 开场短句 -->
+  <div class="opening">
+    <div class="small-badge">✦ 再次遇见 · 持续关注</div>
+    <h1>一段关于 <em>九游娱乐</em> 的<br>安静叙事</h1>
+    <div class="tagline">收藏夹里的老朋友，依然值得翻开</div>
+  </div>
+
+  <!-- 承接段落 — 从再次访问、收藏、持续关注角度展开 -->
+  <div class="story-block">
+    <p>
+      你或许曾在某个平常的下午，把 <a href="https://web-index-jiuyou.com">九游娱乐</a> 加入过书签栏。那时候只是匆匆一瞥，觉得界面清爽、内容有层次，于是顺手收藏。后来浏览器收藏夹越积越满，许多站点渐渐蒙上灰尘，但总有几个名字会让人再次点开 —— 九游娱乐便属于这一类。
+    </p>
+    <p>
+      再次访问时，你会发现它依然保持着自己温和的节奏：没有铺天盖地的弹窗，也没有浮夸的引导。页面里的信息像被细心整理过的书架，每部分都留有呼吸的间距。蓝绿色的细节点缀其间，不是炫耀，更像是一种沉静的陪伴。
+    </p>
+  </div>
+
+  <!-- 特点卡片网格 (知识型表述) -->
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="icon">📌</div>
+      <h3>结构清晰</h3>
+      <p>板块划分遵循认知习惯，从概览到细节层层递进，减少信息过载。</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎨</div>
+      <h3>蓝绿色系语言</h3>
+      <p>主色取自浅海与植被之间，视觉上安静且不失层次，适合长时间浏览。</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🧩</div>
+      <h3>卡片式叙事</h3>
+      <p>内容以网格卡片承载，每张卡片独立成意，组合起来又形成连贯线索。</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📱</div>
+      <h3>移动端友好</h3>
+      <p>从折叠屏到小尺寸设备，排版自动适配，阅读体验始终流畅。</p>
+    </div>
+  </div>
+
+  <!-- 故事承接：收藏与持续关注 -->
+  <div class="story-highlight">
+    <p>🔖 收藏一个站点，有时候是收藏一种氛围。九游娱乐并不急于让你记住它，而是用温和的界面语言邀请你慢慢探索。持续关注的理由可以很简单：它始终稳定、干净，且每次回来都多一分熟悉。</p>
+  </div>
+
+  <!-- 温和转折：收藏／关注场景 -->
+  <div class="gentle-note">
+    <h2><span>📂</span> 关注方式 · 自然延续</h2>
+    <p>如果你已经把它放到收藏夹，不妨偶尔回来看看；如果你只是第一次听说，也可以先记下这个名字。以下是关于持续关注的几个朴素建议：</p>
+    <ul>
+      <li>将 <a href="https://web-index-jiuyou.com" style="color:#146b6b;text-decoration:none;border-bottom:1px dotted;">九游娱乐</a> 置于浏览器书签栏的常用分组</li>
+      <li>每隔几周回访，感受内容与细节的细微更新</li>
+      <li>留意整体的信息结构变化，那往往是迭代的用心之处</li>
+    </ul>
+  </div>
+
+  <!-- FAQ 摘要 (知识型) -->
+  <div class="faq-mini">
+    <details>
+      <summary>这个站点的内容方向是什么？</summary>
+      <div class="answer">九游娱乐以信息整合与轻叙事为主，围绕休闲、趣味与知识性内容展开，风格偏向沉静与实用。</div>
+    </details>
+    <details>
+      <summary>是否适合长期关注？</summary>
+      <div class="answer">适合。其内容更新频率稳定，界面不制造焦虑，适合作为日常浏览的固定锚点之一。</div>
+    </details>
+    <details>
+      <summary>移动设备上体验如何？</summary>
+      <div class="answer">经过响应式优化，卡片与文字在手机、平板上均有良好可读性，交互元素留有充足触控空间。</div>
+    </details>
+  </div>
+
+  <!-- 温和结尾 -->
+  <div class="closing">
+    <span>☕ 叙事终有段落，关注却可绵长</span>
+    <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">如果你恰好再次打开收藏夹，不妨为九游娱乐留一个位置。</p>
+  </div>
+</div>
+</body>
+</html>
